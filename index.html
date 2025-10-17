@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="imagen/png" href="public/img/esfera.ico">
+    <!-- <link rel="stylesheet" href="./public/css/main.css"> -->
+    <title>Dragon Ball GAME</title>
+</head>
+
+<body>
+    <!-- Fondo dinámico -->
+<div id="skyBackground" class="sky-background"></div>
+    <div class="container">
+        <h1 id="titulo" class="text-center">Dragon GAME</h1>
+        <hr class="text-center">
+
+        <!-- Selección de jugadores -->
+        <div class="row justify-content-around" id="seleccion_jugadores">
+            <div class="col-md-5" id="jugador1">
+                <input type="text" id="username_py1" class="form-control mb-3" placeholder="Nombre player 1">
+                <div class="row mb-3" id="seleccion_personaje1">
+                    <div class="col-3">
+                        <button class="btn btn-danger rounded-circle">
+                            <img src="./public/img/seleccion/p1.png" alt="personaje 1" class="img-fluid mt-2 mb-2" title="Veguito">
+                        </button>
+                    </div>
+                    <div class="col-3">
+                        <button class="btn btn-danger rounded-circle">
+                            <img src="./public/img/seleccion/p3.png" alt="personaje 3" class="img-fluid mt-2 mb-2" title="Trunks">
+                        </button>
+                    </div>
+                    <div class="col-3">
+                        <button class="btn btn-danger rounded-circle">
+                            <img src="./public/img/seleccion/p5.png" alt="personaje 5" class="img-fluid mt-2 mb-2" title="Goku">
+                        </button>
+                    </div>
+                    <div class="col-3">
+                        <button class="btn btn-danger rounded-circle">
+                            <img src="./public/img/seleccion/p6.png" alt="personaje 6" class="img-fluid mt-2 mb-2" title="Gohan">
+                        </button>
+                    </div>
+                    <div class="col-3">
+                        <button class="btn btn-danger rounded-circle">
+                            <img src="./public/img/seleccion/p9.png" alt="personaje 9" class="img-fluid mt-2 mb-2" title="MaginBoo">
+                        </button>
+                    </div>
+                </div>
+                <button id="btn_py1" class="btn btn-danger w-100 mb-3">Aceptar</button>
+            </div>
+
+            <div class="col-md-5" id="jugador2">
+                <input type="text" id="username_py2" class="form-control mb-3" placeholder="Nombre player 2">
+                <div class="row mb-3" id="seleccion_personaje2">
+                    <div class="col-3">
+                        <button class="btn btn-primary rounded-circle">
+                            <img src="./public/img/seleccion/p2.png" alt="personaje 2" class="img-fluid mt-2 mb-2" title="Veguetta">
+                        </button>
+                    </div>
+                    <div class="col-3">
+                        <button class="btn btn-primary rounded-circle">
+                            <img src="./public/img/seleccion/p4.png" alt="personaje 4" class="img-fluid mt-2 mb-2" title="Pikoro">
+                        </button>
+                    </div>
+                    <div class="col-3">
+                        <button class="btn btn-primary rounded-circle">
+                            <img src="./public/img/seleccion/p7.png" alt="personaje 7" class="img-fluid mt-2 mb-2" title="Gogueta">
+                        </button>
+                    </div>
+                    <div class="col-3">
+                        <button class="btn btn-primary rounded-circle">
+                            <img src="./public/img/seleccion/p8.png" alt="personaje 8" class="img-fluid mt-2 mb-2" title="Cell">
+                        </button>
+                    </div>
+                    <div class="col-3">
+                        <button class="btn btn-primary rounded-circle">
+                            <img src="./public/img/seleccion/p10.png" alt="personaje 10" class="img-fluid mt-2 mb-2" title="Freezer">
+                        </button>
+                    </div>
+                    
+                </div>
+                <button id="btn_py2" class="btn btn-primary w-100 mb-3">Aceptar</button>
+            </div>
+        </div>
+
+        <!-- Zona de batalla -->
+        <div class="row justify-content-around d-none" id="batalla">
+            <div class="container">
+                <!-- Historial de Batallas -->
+<div class="row mt-5" id="seccion_historial">
+    <div class="col-12">
+        <h3>📜 Historial de Batallas</h3>
+        <ul id="historial_batallas" class="list-group"></ul>
+    </div>
+</div>
+
+            </div>
+
+            <!-- JUGADOR 1 -->
+            <div class="col-md-5 text-center">
+                <h2 id="nombre_personaje1"></h2>
+                <p id="username1"></p>
+                <hr class="text-danger">
+
+                <div class="row">
+                    <!-- Vida -->
+                     <p>Vida ❤️</p>
+                    <div class="col-12 mb-3">
+                        <div class="progress">
+                            
+                            <div id="vida1" class="progress-bar bg-danger" role="progressbar" style="width: 100%;" aria-valuenow="100"
+                                aria-valuemin="0" aria-valuemax="100">1000</div>
+                        </div>
+                    </div>
+                    <!-- Energía -->
+                     <p>Energia ⚡</p>
+                    <div class="col-12 mb-3">
+                        <div class="progress">
+                            <div id="energia1" class="progress-bar bg-warning" role="progressbar" style="width: 100%;" aria-valuenow="100"
+                                aria-valuemin="0" aria-valuemax="100">1000</div>
+                        </div>
+                    </div>
+                    <!-- Ki -->
+                     <p>Ki 🔥</p>
+                    <div class="col-12 mb-3">
+                        <div class="progress">
+                            <div id="ki1" class="progress-bar bg-success" role="progressbar" style="width: 100%;" aria-valuenow="100"
+                                aria-valuemin="0" aria-valuemax="100">1000</div>
+                        </div>
+                    </div>
+                </div>
+
+                <img src="" class="mx-auto" width="40%" id="img_personaje1">
+                <!-- Indicador de turno y semillas -->
+<div class="mt-2">
+    <p><strong>Semillas restantes:</strong> <span id="semillas1">3</span></p>
+    <p id="turno1" class="fw-bold text-success d-none">🟢 Tu turno</p>
+</div>
+
+
+                <!-- Botones -->
+                <div class="row mt-3 g-2">
+    <div class="col-6">
+        <button id="btn_ak_basico1" class="btn btn-outline-danger w-100">
+            🥊 Ataque Básico
+        </button>
+    </div>
+    <div class="col-6">
+        <button id="btn_ak_especial1" class="btn btn-outline-warning w-100">
+            💥 Ataque Especial
+        </button>
+    </div>
+    <div class="col-6">
+        <button id="btn_cargar_ki1" class="btn btn-outline-info w-100">
+            ⚡ Cargar Ki
+        </button>
+    </div>
+    <div class="col-6">
+        <button id="semilla1" class="btn btn-outline-success w-100">
+            🌱 Semilla Ermitaño
+        </button>
+    </div>
+</div>
+
+            </div>
+
+            <!-- VS -->
+            <div class="col-md-2 align-self-center">
+                <h2 class="text-center display-3">VS</h2>
+            </div>
+
+            <!-- JUGADOR 2 -->
+            <div class="col-md-5 text-center">
+                <h2 id="nombre_personaje2"></h2>
+                <p id="username2"></p>
+                <hr class="text-danger">
+
+                <div class="row">
+                    <!-- Vida -->
+                     <p>Vida ❤️</p>
+                    <div class="col-12 mb-3">
+                        <div class="progress">
+                            <div id="vida2" class="progress-bar bg-danger" role="progressbar" style="width: 100%;" aria-valuenow="100"
+                                aria-valuemin="0" aria-valuemax="100">1000</div>
+                        </div>
+                    </div>
+                    <!-- Energía -->
+                     <p>Energía ⚡</p>
+                    <div class="col-12 mb-3">
+                        <div class="progress">
+                            <div id="energia2" class="progress-bar bg-warning" role="progressbar" style="width: 100%;" aria-valuenow="100"
+                                aria-valuemin="0" aria-valuemax="100">1000</div>
+                        </div>
+                    </div>
+                    <!-- Ki -->
+                     <p>Ki 🔥</p>
+                    <div class="col-12 mb-3">
+                        <div class="progress">
+                            <div id="ki2" class="progress-bar bg-success" role="progressbar" style="width: 100%;" aria-valuenow="100"
+                                aria-valuemin="0" aria-valuemax="100">1000</div>
+                        </div>
+                    </div>
+                </div>
+
+                <img src="" class="mx-auto" width="40%" id="img_personaje2">
+                <!-- Indicador de turno y semillas -->
+<div class="mt-2">
+    <p><strong>Semillas restantes:</strong> <span id="semillas2">3</span></p>
+    <p id="turno2" class="fw-bold text-success d-none">🟢 Tu turno</p>
+</div>
+
+
+
+                <!-- Botones -->
+                <div class="row mt-3 g-2">
+    <div class="col-6">
+        <button id="btn_ak_basico2" class="btn btn-outline-danger w-100">
+            🥊 Ataque Básico
+        </button>
+    </div>
+    <div class="col-6">
+        <button id="btn_ak_especial2" class="btn btn-outline-warning w-100">
+            💥 Ataque Especial
+        </button>
+    </div>
+    <div class="col-6">
+        <button id="btn_cargar_ki2" class="btn btn-outline-info w-100">
+            ⚡ Cargar Ki
+        </button>
+    </div>
+    <div class="col-6">
+        <button id="semilla2" class="btn btn-outline-success w-100">
+            🌱 Semilla Ermitaño
+        </button>
+    </div>
+</div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="dist/bundle.js"></script>
+    <script>
+    // Función para cambiar el fondo aleatoriamente
+    window.cambiarFondoAleatorio = function() {
+        const fondosDBZ = [
+            './public/img/fondos/img1.png',
+            './public/img/fondos/img2.png',
+            './public/img/fondos/img3.png',
+            './public/img/fondos/img4.png',
+            './public/img/fondos/img5.png'
+        ];
+        
+        // Seleccionar un fondo aleatorio
+        const fondoAleatorio = fondosDBZ[Math.floor(Math.random() * fondosDBZ.length)];
+        const skyBackground = document.getElementById('skyBackground');
+        
+        if (skyBackground) {
+            // Transición suave al cambiar fondo
+            skyBackground.style.opacity = '0';
+            
+            setTimeout(() => {
+                skyBackground.style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url('${fondoAleatorio}')`;
+                skyBackground.style.backgroundSize = 'cover';
+                skyBackground.style.backgroundPosition = 'center';
+                skyBackground.style.backgroundRepeat = 'no-repeat';
+                skyBackground.style.backgroundAttachment = 'fixed';
+                skyBackground.style.opacity = '1';
+            }, 300);
+        }
+    };
+
+    // Cambiar fondo al cargar la página
+    window.cambiarFondoAleatorio();
+</script>
+</body>
+
+</html>

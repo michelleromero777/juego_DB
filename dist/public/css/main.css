@@ -1,0 +1,155 @@
+/* Fuente futurista estilo gamer */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Orbitron', sans-serif;
+  background-size: cover;
+  color: #00ffe7;
+}
+.sky-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #000;
+    z-index: -2;
+    transition: opacity 0.3s ease;
+}
+
+/* ================= TÍTULO ================= */
+#titulo {
+  font-size: 64px;
+  text-align: center;
+  color: #00ffe7;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px #00ffe7, 0 0 20px #00ffe7, 0 0 30px #0ff;
+  margin-top: 40px;
+}
+
+/* ================= INPUT JUGADORES ================= */
+.form-control {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid #00ffe7;
+  color: #00ffe7;
+  font-size: 18px;
+  padding: 15px;
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 0 10px rgba(0, 255, 231, 0.3);
+}
+
+.form-control::placeholder {
+  color: #77fdf1;
+  transition: all 0.3s ease-in-out;
+}
+
+/* efecto de "floating label" */
+.form-control:focus::placeholder {
+  transform: translateY(-18px);
+  font-size: 13px;
+  color: #ffffff;
+}
+/* ================= BOTONES ================= */
+
+.btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 16px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 0 10px #00ffe7, 0 0 20px rgba(0, 255, 231, 0.5);
+  background: linear-gradient(135deg, #00ffe7, #005eff);
+  color: #000;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #0ff, #00f0ff);
+  box-shadow: 0 0 15px #00ffe7, 0 0 30px rgba(0, 255, 231, 0.7);
+  transform: scale(1.05);
+  color: #111;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  pointer-events: none;
+  filter: grayscale(80%);
+}
+
+/* Botones específicos */
+.btn-warning {
+  background: linear-gradient(135deg, #ffcc00, #ff9900);
+  color: #000;
+  box-shadow: 0 0 10px #ffcc00, 0 0 20px #ff9900;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ff4c4c, #b30000);
+  color: #fff;
+  box-shadow: 0 0 10px #ff4c4c, 0 0 20px #b30000;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #005eff, #001c80);
+  color: #fff;
+  box-shadow: 0 0 10px #007bff, 0 0 20px #005eff;
+}
+
+/* ================= BARRAS DE PROGRESO ================= */
+
+.progress {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  height: 28px;
+  box-shadow: 0 0 10px rgba(0, 255, 231, 0.2);
+  margin-bottom: 10px;
+}
+
+.progress-bar {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: bold;
+  font-size: 14px;
+  line-height: 28px;
+  text-align: center;
+  transition: width 0.3s ease-in-out;
+}
+
+/* Vida = rojo */
+.progress-bar.vida {
+  background: linear-gradient(90deg, #ff4c4c, #b30000);
+  box-shadow: 0 0 10px #ff4c4c, 0 0 20px #b30000;
+}
+
+/* Energía = azul */
+.progress-bar.energia {
+  background: linear-gradient(90deg, #00aaff, #004488);
+  box-shadow: 0 0 10px #00aaff, 0 0 20px #004488;
+}
+
+/* Ki = verde neón */
+.progress-bar.ki {
+  background: linear-gradient(90deg, #00ff88, #009955);
+  box-shadow: 0 0 10px #00ff88, 0 0 20px #00aa66;
+}
+
+/* Turno */
+.turno-activo {
+  animation: pulseTurno 1s infinite;
+  color: #00ffe7 !important;
+}
+
+@keyframes pulseTurno {
+  0%, 100% { text-shadow: 0 0 5px #00ffe7, 0 0 10px #00ffe7; }
+  50% { text-shadow: 0 0 15px #00ffe7, 0 0 30px #00ffe7; }
+}
